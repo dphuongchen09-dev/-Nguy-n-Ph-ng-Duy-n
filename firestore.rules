@@ -1,0 +1,129 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStudyProgress(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.itemKey is string && data.itemKey.size() >= 1 && data.itemKey.size() <= 64 &&
+             data.category in ['forecast', 'framework', 'planner'] &&
+             data.completed is bool &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 1000));
+    }
+
+    function isValidBandScore(val) {
+      return val is number && val >= 0 && val <= 9;
+    }
+
+    function isValidStringArray(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function isValidEssayRecord(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.questionCode is string && data.questionCode.size() >= 1 && data.questionCode.size() <= 32 &&
+             data.promptText is string && data.promptText.size() >= 1 && data.promptText.size() <= 1200 &&
+             data.essayText is string && data.essayText.size() >= 10 && data.essayText.size() <= 15000 &&
+             data.wordCount is int && data.wordCount >= 0 && data.wordCount <= 5000 &&
+             isValidBandScore(data.overallBand) &&
+             isValidBandScore(data.taskResponseBand) &&
+             isValidBandScore(data.coherenceBand) &&
+             isValidBandScore(data.lexicalBand) &&
+             isValidBandScore(data.grammarBand) &&
+             data.summaryFeedback is string && data.summaryFeedback.size() <= 6000 &&
+             isValidStringArray(data.strengths, 10) &&
+             isValidStringArray(data.improvements, 10) &&
+             isValidStringArray(data.upgradedSentences, 10);
+    }
+
+    match /users/{userId}/study_progress/{itemId} {
+      allow get: if isOwner(userId) && isValidId(itemId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(itemId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().itemKey == itemId &&
+                       incoming().keys().hasAll(['userId', 'itemKey', 'category', 'completed', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'itemKey', 'category', 'completed', 'notes', 'createdAt', 'updatedAt']) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidStudyProgress(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidStudyProgress(incoming()) &&
+                       isOwner(userId) &&
+                       isValidId(itemId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().itemKey == existing().itemKey &&
+                       incoming().category == existing().category &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'notes', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(itemId);
+    }
+
+    match /users/{userId}/essays/{essayId} {
+      allow get: if isOwner(userId) && isValidId(essayId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(essayId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'questionCode', 'promptText', 'essayText', 'wordCount',
+                         'overallBand', 'taskResponseBand', 'coherenceBand', 'lexicalBand',
+                         'grammarBand', 'summaryFeedback', 'strengths', 'improvements',
+                         'upgradedSentences', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'questionCode', 'promptText', 'essayText', 'wordCount',
+                         'overallBand', 'taskResponseBand', 'coherenceBand', 'lexicalBand',
+                         'grammarBand', 'summaryFeedback', 'strengths', 'improvements',
+                         'upgradedSentences', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidEssayRecord(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidEssayRecord(incoming()) &&
+                       isOwner(userId) &&
+                       isValidId(essayId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'essayText', 'wordCount', 'overallBand', 'taskResponseBand',
+                         'coherenceBand', 'lexicalBand', 'grammarBand', 'summaryFeedback',
+                         'strengths', 'improvements', 'upgradedSentences', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(essayId);
+    }
+  }
+}

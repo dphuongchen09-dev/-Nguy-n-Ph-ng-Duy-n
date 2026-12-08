@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IELTS Task 2 Forecast – Bộ công cụ ăn điểm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f2fc;
+      --card: #ffffff;
+      --tx: #1b1c36;
+      --mut: #5a5d7e;
+      --bd: #dfdbf3;
+      --chip: #efeafd;
+      --primary: #5d4df4;
+      --secondary: #3a72d6;
+      --mint: #4f8e35;
+      --mint-bg: #dff4d1;
+      --mint-tx: #153408;
+      --rose: #c964a7;
+      --rose-bg: #fbe1f2;
+      --rose-tx: #53133d;
+      --amber-bg: #fef3c7;
+      --amber-tx: #6b3c04;
+      --sky-bg: #dce8ff;
+      --sky-tx: #102c60;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1a243b;
+      --tx: #eef2ff;
+      --mut: #a5b4d4;
+      --bd: #324367;
+      --chip: #25324f;
+      --primary: #8c7eff;
+      --secondary: #76a6ff;
+      --mint: #9ad074;
+      --mint-bg: #284d19;
+      --mint-tx: #dff4d1;
+      --rose: #e494c9;
+      --rose-bg: #572245;
+      --rose-tx: #ffdcf3;
+      --amber-bg: #4c3508;
+      --amber-tx: #fef3c7;
+      --sky-bg: #1f3c73;
+      --sky-tx: #dce8ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--tx);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      transition: background .2s, color .2s;
+    }
+    h1, h2, h3, .display { font-family: "Plus Jakarta Sans", sans-serif; margin: 0; }
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--card);
+      border: 3px solid var(--primary);
+      box-shadow: 0 12px 36px rgba(93, 77, 244, .12);
+      min-height: 88vh;
+    }
+    .side {
+      width: 245px;
+      background: linear-gradient(180deg, #6150f5 0%, #4b3bd9 100%);
+      color: #fff;
+      padding: 18px 14px;
+      flex: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      padding: 4px 8px 12px;
+    }
+    .nh {
+      font-size: .68rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      opacity: .72;
+      margin: 12px 10px 4px;
+      font-weight: 700;
+    }
+    .nv {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: .84rem;
+      color: #eceaff;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .15s;
+    }
+    .nv:hover { background: rgba(255,255,255,.14); }
+    .nv.on { background: #89bc62; color: #132c08; font-weight: 700; }
+    .side-prog {
+      margin-top: auto;
+      background: rgba(255,255,255,.14);
+      border-radius: 16px;
+      padding: 12px;
+      font-size: .8rem;
+    }
+    .bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,.25);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+    .bar-fg {
+      height: 100%;
+      background: #a5e675;
+      border-radius: 999px;
+      transition: width .3s;
+    }
+    .main {
+      flex: 1;
+      padding: 20px 24px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hdr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--bd);
+      padding-bottom: 12px;
+    }
+    .hdr-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--chip);
+      font-size: .82rem;
+      font-weight: 600;
+      border: 1px solid var(--bd);
+      color: var(--tx);
+    }
+    .btn {
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .15s;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.mint { background: var(--mint-bg); color: var(--mint-tx); border-color: var(--mint); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(64, 122, 221, .06);
+    }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .grid5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 10px; }
+    .tile {
+      border-radius: 18px;
+      padding: 16px;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform .15s;
+    }
+    .tile:hover { transform: translateY(-2px); }
+    .tile-btn {
+      align-self: flex-start;
+      background: #fff;
+      color: #1b1c36;
+      font-weight: 700;
+      font-size: .78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .sec {
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin: 10px 0 6px;
+    }
+    .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; }
+    .node {
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: .82rem;
+      font-weight: 600;
+    }
+    .node.vn { background: var(--sky-bg); color: var(--sky-tx); }
+    .node.en { background: var(--mint-bg); color: var(--mint-tx); }
+    .vocab-item {
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--chip);
+      font-size: .86rem;
+      margin-bottom: 6px;
+    }
+    .vocab-item strong { color: var(--primary); }
+    .q-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--chip);
+      margin-bottom: 6px;
+      font-size: .88rem;
+    }
+    .badge-item {
+      text-align: center;
+      cursor: pointer;
+      padding: 8px 4px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+    }
+    .badge-item:hover { background: var(--chip); }
+    .bdg {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      background: var(--chip);
+      color: var(--mut);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: .85rem;
+      border: 2px solid var(--bd);
+    }
+    .bdg.on { background: var(--primary); color: #fff; border-color: var(--mint); }
+    .cz {
+      display: inline-block;
+      background: var(--rose);
+      color: transparent;
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 1px 8px;
+      margin: 2px;
+      user-select: none;
+      font-weight: 600;
+      transition: all .15s;
+    }
+    .cz.show { background: var(--rose-bg); color: var(--rose-tx); }
+    .fr {
+      display: inline-block;
+      background: var(--rose-bg);
+      color: var(--rose-tx);
+      border-radius: 7px;
+      padding: 2px 8px;
+      margin: 2px;
+      font-size: .88rem;
+    }
+    .bl {
+      display: inline-block;
+      background: var(--amber-bg);
+      color: var(--amber-tx);
+      border-radius: 7px;
+      padding: 2px 8px;
+      margin: 2px;
+      font-weight: 700;
+      font-size: .88rem;
+    }
+    input[type="search"], select, textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--bd);
+      background: var(--card);
+      color: var(--tx);
+      font-family: inherit;
+      font-size: .9rem;
+    }
+    textarea { min-height: 190px; resize: vertical; line-height: 1.6; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .mut { color: var(--mut); font-size: .84rem; }
+    .tag-g { background: var(--mint-bg); color: var(--mint-tx); padding: 3px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; }
+    .tag-y { background: var(--amber-bg); color: var(--amber-tx); padding: 3px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; }
+    .tag-n { background: var(--chip); color: var(--mut); padding: 3px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; }
+    @media (max-width: 820px) {
+      body { padding: 8px; }
+      .app { flex-direction: column; border-radius: 18px; }
+      .side { width: auto; flex-direction: row; overflow-x: auto; padding: 10px; align-items: center; }
+      .nh, .side-prog { display: none; }
+      .nv { white-space: nowrap; width: auto; }
+      .main { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <div class="hdr" id="hdr"></div>
+    <div id="filters" class="filters"></div>
+    <div id="content"></div>
+  </main>
+</div>
+
+<script>
+const DATA = [
+  "G1|Xã hội & Hạnh phúc|Giới trẻ kém hạnh phúc & áp lực thành công|g|Ngày 1|Q5 Young people richer, healthier but less happy: causes + solutions;Q20 Parents pressure children: reason + positive/negative|Hectic lifestyle + materialism -> stress, burnout, social comparison -> lower life satisfaction -> work-life balance, mental health support, offline community|chronic stress=căng thẳng mãn tính;fall into the social comparison trap=sa vào bẫy so sánh xã hội;a sense of inadequacy=cảm giác không đủ tốt;erode life satisfaction=bào mòn sự hài lòng với cuộc sống;strike a healthy work-life balance=cân bằng công việc – cuộc sống|Young adults who scroll through curated images of luxury lifestyles often equate success with possessions, which fuels anxiety and a sense of inadequacy despite their material comfort.",
+  "G2|Xã hội & Hạnh phúc|Người nổi tiếng, vật chất & hình mẫu|g|Ngày 2|Q26 Celebrities famous for glamour/wealth = bad example for teens|Media romanticizes extravagant lifestyles -> success = possessions -> unrealistic aspirations, financial pressure -> promote self-made role models|romanticize extravagant lifestyles=lãng mạn hóa lối sống xa hoa;equate success with material possessions=đánh đồng thành công với của cải;cultivate unrealistic expectations=nuôi dưỡng kỳ vọng phi thực tế;self-made role models=hình mẫu tự thân lập nghiệp;seek instant gratification=tìm kiếm sự thỏa mãn tức thời|Influencers flaunting designer goods lead teenagers to pursue status through spending, resulting in debt, lower self-esteem and a distorted sense of what makes a fulfilling life.",
+  "G3|Xã hội & Hạnh phúc|Vai trò gia đình, giới & nghề nghiệp|y|Ngày 3|Q6 Fathers stay home, mothers work: reasons + evaluation;Q14 Women equal role in police/military|Long working hours, economic pressure -> role reversal, less time for family -> gender equality, closer bonds -> recruit by individual capability, not gender|shoulder familial responsibilities=gánh vác trách nhiệm gia đình;challenge traditional gender stereotypes=thách thức định kiến giới;foster emotional bonds=vun đắp gắn kết tình cảm;merit-based recruitment=tuyển dụng dựa trên năng lực;dual-income households=gia đình hai nguồn thu nhập|With soaring living costs and demanding careers, many couples share breadwinning and childcare, which weakens outdated stereotypes and lets each parent contribute according to ability rather than gender.",
+  "G4|Sức khỏe & Thể thao|Lối sống ít vận động & công nghệ|y|Ngày 4|Q10 Older people do not exercise enough: reasons + solutions;Q9 Handheld video games harmful to individual/society|Tight schedules + screens -> sedentary lifestyle -> obesity, cardiovascular disease, anxiety, isolation -> community programmes, awareness, screen-time limits|lead a sedentary lifestyle=sống lối sống ít vận động;be prone to obesity=dễ béo phì;cardiovascular disease=bệnh tim mạch;curb screen time=hạn chế thời gian dùng màn hình;community-based exercise programmes=chương trình tập luyện cộng đồng|Spending hours on handheld devices replaces physical activity, so sedentary habits gradually raise the risk of obesity and cardiovascular disease while weakening real-life social ties.",
+  "G5|Sức khỏe & Thể thao|Thể thao: đầu tư, chuyên nghiệp & tự do|n|Ngày 5|Q12 Serious sports vs leisure sports for children;Q13 Ban dangerous sports vs freedom;Q15 Funding for top athletes vs ordinary people;Q21 Olympic preparation vs children sports|Elite funding -> national pride, role models; public facilities -> healthier citizens -> lower healthcare burden; dangerous sports -> informed consent + safety regulation|instil national pride=khơi dậy niềm tự hào dân tộc;ease the burden on healthcare systems=giảm gánh nặng cho hệ thống y tế;grassroots sports=thể thao phong trào;informed risk-taking=chấp nhận rủi ro có hiểu biết;foster resilience and teamwork=rèn sự kiên cường và tinh thần đồng đội|Funding elite athletes inspires national pride, whereas accessible public facilities keep ordinary citizens healthy, so a balanced budget serves both prestige and public well-being.",
+  "G6|Giáo dục|Mô hình học tập & giá trị môn học|n|Ngày 6|Q7 Homeschooling: advantages outweigh disadvantages;Q11 Online courses replace face-to-face teaching;Q19 Art classes compulsory in high school;Q22 Arts valued as much as technology|Flexibility, tailored pace -> but less peer interaction, weaker soft skills; arts -> creativity, emotional expression, cultural identity|remove geographical barriers=xóa bỏ rào cản địa lý;a tailored learning experience=trải nghiệm học tập cá nhân hóa;stimulate divergent thinking=kích thích tư duy đa chiều;hone soft skills=trau dồi kỹ năng mềm;holistic development=phát triển toàn diện|Online platforms remove geographical barriers for rural learners, yet reduced face-to-face interaction can hinder the soft skills that employers value.",
+  "G7|Giáo dục|Chi tiêu công cho giáo dục & trách nhiệm|n|Ngày 7|Q1 Government pays university fees: advantages outweigh disadvantages;Q27 Government vs parents transport children to school|Public funding -> equal access -> skilled workforce -> but heavy tax burden, graduate surplus -> targeted subsidies|promote equality of opportunity=thúc đẩy cơ hội bình đẳng;subsidise tuition fees=trợ cấp học phí;a skilled and productive workforce=lực lượng lao động giỏi và năng suất;place a strain on public finances=gây áp lực lên ngân sách công;mitigate educational inequality=giảm bất bình đẳng giáo dục|Subsidised tuition allows talented students from low-income families to enter university, which expands the skilled workforce even though it places a strain on public finances.",
+  "G8|Môi trường & Giao thông|Giao thông xanh & chính sách|y|Ngày 8|Q4 Roads vs public transport spending;Q28 Cars replace bikes vs bikes replace cars;Q23 Higher fuel prices solve environmental problems|Car dependence -> congestion, emissions, inactivity -> invest in public transport, cycle lanes, fuel taxes -> cleaner air, healthier citizens|alleviate traffic congestion=giảm ùn tắc giao thông;cut carbon emissions=cắt giảm khí thải carbon;cycling infrastructure=hạ tầng xe đạp;sustainable mobility=di chuyển bền vững;incentivise greener alternatives=khuyến khích lựa chọn xanh hơn|Investing in reliable public transport and cycle lanes persuades commuters to leave their cars at home, easing congestion, cutting emissions and encouraging physical activity at once.",
+  "G9|Môi trường & Giao thông|Bảo tồn, hợp tác quốc tế & di sản|n|Ngày 9|Q2 International cooperation: environment vs business;Q24 Animal extinction is natural;Q25 Which old buildings to preserve|Cross-border problems -> need cooperation; human-driven extinction -> ecosystem imbalance -> protect; heritage value vs high maintenance cost|tackle transnational issues=giải quyết vấn đề xuyên quốc gia;disrupt the ecological balance=phá vỡ cân bằng sinh thái;habitat destruction=phá hủy môi trường sống;preserve cultural heritage=bảo tồn di sản văn hóa;divert resources from pressing needs=chuyển nguồn lực khỏi nhu cầu cấp thiết|Because pollution and illegal logging cross national borders, only coordinated international action can protect habitats and the ecological balance they sustain.",
+  "G10|Tội phạm & Xã hội|Tội phạm, tái phạm & công bằng|n|Ngày 10|Q8 Young offenders punished like adults;Q18 Prisoners reoffend after release: why + solutions;Q3 Perfect society: key element + how to achieve|Weak deterrence, no skills -> reoffending, cycle of crime -> rehabilitation, vocational training; justice + equality = foundation of ideal society|act as a deterrent=đóng vai trò răn đe;reduce recidivism=giảm tỷ lệ tái phạm;vocational training=đào tạo nghề;reintegrate into society=tái hòa nhập xã hội;an impartial legal system=hệ thống pháp luật công bằng|Without vocational skills and social support, ex-prisoners struggle to find legitimate work, so rehabilitation programmes are vital to reduce recidivism.",
+  "G11|Công nghệ & Khoa học|Chi tiêu khoa học & quyền riêng tư số|y|Ngày 11|Q16 Money for researching another planet (Mars);Q29 Space exploration spending not justified;Q17 Putting personal information online|Costly space research -> diverts funds from poverty but yields spin-offs; online convenience -> hacking, identity theft -> privacy erosion|technological spin-offs=thành tựu công nghệ phái sinh;divert funds from pressing issues=chuyển ngân sách khỏi vấn đề cấp bách;identity theft=đánh cắp danh tính;erode privacy=xói mòn quyền riêng tư;yield long-term benefits=mang lại lợi ích dài hạn|Although sharing personal data online offers quick, convenient services, it exposes users to hacking and identity theft, gradually eroding trust in digital systems."
+];
+
+const KD = [
+  "P1|Công – Tư (Public vs Private)|Khi đề so sánh công vs tư, ai nên chi trả?|Công: công bằng xã hội, tiếp cận bình đẳng -> quá tải, chờ lâu, chất lượng kém -> bất mãn //Tư: dịch vụ tốt, cá nhân hóa, đổi mới -> đắt đỏ -> bất bình đẳng, bỏ qua lợi ích dài hạn|Công = nhà nước sở hữu, thuế tài trợ, phi lợi nhuận;Tư = vì lợi nhuận, cạnh tranh, thị trường;DN nhà nước: vì cộng đồng nhưng thủ tục rườm rà, quyết định chậm;DN tư: đổi mới, phản ứng nhanh nhưng bỏ qua lợi ích lâu dài|Public services promote {{social equity}} as everyone has {{equal access}}, yet {{overcrowded}} facilities cause {{long waiting times}} and {{public dissatisfaction}}, whereas private providers {{drive innovation}} but may {{perpetuate social inequality}}.|public sector=khu vực công;private sector=khu vực tư;state-funded=nhà nước tài trợ|promote social equity=thúc đẩy công bằng xã hội;bureaucratic procedures=thủ tục quan liêu;neglect long-term social benefits=bỏ qua lợi ích dài hạn;perpetuate social inequality=duy trì bất bình đẳng|1:Trợ cấp học phí công: công bằng nhưng tốn thuế;27:Xe buýt công vs phụ huynh tự đưa đón;7:Trường công vs học tại nhà;15:Ngân sách công cho VĐV vs người dân;4:Đầu tư công cho đường vs giao thông công cộng;29:Chi công cho vũ trụ vs nhu cầu cấp thiết",
+  "P2|Toàn cầu hóa|Truyền thông và tập đoàn đa quốc gia ảnh hưởng bản sắc ra sao?|Truyền thông ngoại lan rộng -> lối sống toàn cầu -> xa rời truyền thống //MNC tiêu chuẩn hóa -> sản phẩm giống nhau -> DN địa phương khó cạnh tranh //Đồng nhất văn hóa -> xói mòn di sản, gắn kết cộng đồng|Cultural homogenisation = văn hóa bị đồng nhất;Chợ truyền thống, làng nghề mai một;Thành phố ngày càng giống nhau|The {{widespread dissemination}} of foreign media promotes {{global lifestyles}}, so people {{drift away from}} local customs, and {{cultural homogenisation}} may {{erode cultural heritage}} and {{weaken the sense of belonging}}.|tradition=truyền thống;local business=DN địa phương;global culture=văn hóa toàn cầu|cultural homogenisation=đồng nhất văn hóa;erode cultural heritage=xói mòn di sản;diminish cultural distinctiveness=làm mờ bản sắc;undermine cultural diversity=suy giảm đa dạng văn hóa|2:Hợp tác quốc tế: lợi ích kinh tế nhưng rủi ro bản sắc;25:Bảo tồn nhà cổ = giữ bản sắc;22:Nghệ thuật lưu giữ giá trị văn hóa;26:Truyền thông toàn cầu lan lối sống xa hoa",
+  "P3|Mạng xã hội & Công nghệ|Vì sao MXH và Internet gây nghiện, ảnh hưởng hành vi?|Thiết kế gây nghiện (thuật toán, cuộn vô hạn, thông báo) -> online quá nhiều -> nghiện, sức khỏe tinh thần suy giảm //Nội dung ngắn, cuốn hút -> tiêu thụ nhanh -> ít tương tác, cô đơn //Tin tích cực -> lạc quan, gắn kết //Tin giật gân -> chai lì với bạo lực, bắt chước //Tin sai lệch -> hoang mang, mất niềm tin|Nền tảng tối đa hóa mức độ tương tác;Người dùng bắt chước nội dung phổ biến nên tác động lan rộng cả xã hội;Hệ quả: ít vận động, cô đơn, sức khỏe thể chất và tinh thần xuống cấp|Platforms are {{intentionally designed to be addictive}} through {{algorithm-driven recommendations}} and {{infinite scrolling}}, which {{prolong screen time}} and {{harm mental well-being}}; {{misleading news}} can {{erode public trust}}.|social media=mạng xã hội;screen time=thời gian màn hình;fake news=tin giả|maximise user engagement=tối đa hóa tương tác;technology addiction=nghiện công nghệ;become desensitised to violence=chai lì bạo lực;shape public opinion=định hướng dư luận|9:Game cầm tay: thiết kế gây nghiện, ít vận động;17:Chia sẻ dữ liệu online: tiện lợi nhưng rủi ro;5:MXH gây so sánh, cô lập, kém hạnh phúc;26:Influencer lan truyền lối sống xa hoa;11:Học online: dễ xao nhãng, thiếu tương tác",
+  "P4|Công nghiệp hóa & Đô thị hóa|Công nghiệp hóa kéo theo ô nhiễm, di cư và mất môi trường sống thế nào?|Phụ thuộc nhiên liệu hóa thạch -> ô nhiễm môi trường //Tạo việc làm -> di cư nông thôn–thành thị -> đô thị hóa -> áp lực hạ tầng, thất nghiệp, thiếu nhà, tội phạm //Mở rộng đô thị -> phá rừng -> mất môi trường sống -> suy giảm đa dạng sinh học -> tuyệt chủng|Đô thị hóa = tăng dân số thành thị + chuyển dịch cơ cấu kinh tế;Phản biện đề tăng giá xăng/cấm xe xăng: chuyển xanh đột ngột gây hại kinh tế và đời sống;Một chain dùng chung cho đề tuyệt chủng, bảo vệ động vật, đa dạng sinh học|{{Heavy reliance on fossil fuels}} causes pollution, while {{rural-to-urban migration}} puts {{pressure on infrastructure}}; {{urban expansion}} brings {{deforestation}} and {{habitat destruction}}, driving {{species extinction}}.|pollution=ô nhiễm;deforestation=phá rừng;urban area=khu đô thị|rural-to-urban migration=di cư nông thôn–thành thị;exacerbate housing shortages=làm trầm trọng thiếu nhà;habitat destruction=phá hủy môi trường sống;biodiversity loss=mất đa dạng sinh học|24:Tuyệt chủng: phá rừng -> mất nơi ở -> suy giảm loài;23:Tăng giá xăng: phản biện bằng thiệt hại kinh tế;28:Xe cá nhân gây ô nhiễm, tắc đường;4:Giao thông công cộng giảm áp lực đô thị;2:Môi trường xuyên biên giới cần hợp tác;25:Bảo tồn vs mở rộng đô thị",
+  "P5|Dân số tăng nhanh / già hóa|Dân số già hoặc tăng nhanh gây áp lực gì cho chính phủ?|Già hóa -> áp lực dịch vụ công, quỹ hưu trí -> thiếu lao động trẻ -> năng suất giảm -> cản trở tăng trưởng //Quá tải y tế, phúc lợi -> chi tiêu công tăng -> gánh nặng tài chính //Dân số tăng nhanh -> tắc đường, ô nhiễm không khí, rác thải sinh hoạt|Ageing population = dân số già hóa;Cả tăng nhanh lẫn già hóa đều tạo áp lực lên chính phủ;Dùng cho đề về người già, giao thông, môi trường đô thị|An {{ageing population}} puts a {{strain on pension systems}} and {{overburdens healthcare}}, while a {{shrinking workforce}} can {{hinder sustainable growth}}; rapid growth causes {{traffic congestion}}.|elderly=người cao tuổi;workforce=lực lượng lao động;population growth=tăng dân số|place a strain on pension systems=gây áp lực quỹ hưu trí;overburden public healthcare=quá tải y tế công;labour shortage=thiếu hụt lao động;hinder sustainable growth=cản trở tăng trưởng bền vững|10:Người già ít vận động: y tế quá tải;4:Dân số tăng, tắc đường, ưu tiên giao thông công cộng;28:Đô thị đông đúc: xe đạp vs ô tô;1:Chi phí giáo dục công khi dân số thay đổi;16:Dân số tăng, tìm hành tinh khác (Mars)",
+  "P6|Cuộc sống tốt lên|Lương, phúc lợi, tiến bộ xã hội thay đổi lựa chọn sống ra sao?|Lương cải thiện -> sức mua tăng -> chi hàng xa xỉ, du lịch -> kích thích tiêu dùng, tăng trưởng //Phúc lợi tăng -> ít lo rủi ro tài chính -> tiếp cận giáo dục, y tế -> ổn định xã hội //Bình đẳng giới -> phụ nữ đi làm -> gia đình 2 nguồn thu nhập //Tự do cá nhân -> trì hoãn kết hôn, sinh con -> tối ưu chất lượng sống //Ý thức sức khỏe -> thực phẩm hữu cơ -> kinh tế xanh|Giải thích lựa chọn hiện đại: đồ đắt đỏ, đồ nhập, individualism;Phụ nữ được công nhận hơn, work-life balance, sống độc thân, kết hôn muộn;Hiểu biết tài chính tốt hơn -> tiết kiệm, tránh nợ|{{Higher disposable income}} boosts {{purchasing power}} and {{stimulates consumer spending}}; {{promoting gender equality}} creates {{dual-income families}}, while young people {{delay marriage and childbirth}} to {{optimise personal quality of life}}.|income=thu nhập;welfare=phúc lợi;gender equality=bình đẳng giới|disposable income=thu nhập khả dụng;purchasing power=sức mua;dual-income families=gia đình hai nguồn thu;reduced financial insecurity=giảm bất an tài chính|6:Cha ở nhà, mẹ đi làm: bình đẳng giới, 2 nguồn thu;14:Phụ nữ trong quân đội/cảnh sát: tiến bộ nhận thức;5:Giàu hơn, khỏe hơn nhưng kém hạnh phúc;3:Xã hội lý tưởng: phúc lợi, bình đẳng;1:Phúc lợi giáo dục tăng cơ hội tiếp cận;17:Thu nhập tăng nên mua sắm online nhiều hơn",
+  "P7|Bản chất & Nhu cầu con người (Maslow)|Vì sao con người chọn A thay vì B? Nhu cầu nào đứng sau?|Tiện lợi, thỏa mãn tức thì -> chọn fast food, túi nhựa, tin ngắn, giao đồ ăn -> hy sinh lợi ích dài hạn //Được công nhận -> fast fashion, sùng bái người nổi tiếng -> chi tiêu quá mức -> áp lực tài chính //Tham lam, thiếu đạo đức -> lừa dối, bóc lột, phạm tội //Ổn định, an toàn -> ngại nhảy việc, chọn việc nhà nước //Hạnh phúc, đam mê -> bỏ lương cao, chọn trải nghiệm hơn vật chất|Instant gratification = hài lòng ngay mà không phải chờ hay cố gắng;Tháp Maslow: sinh học -> an toàn -> xã hội -> được tôn trọng -> thể hiện bản thân;Đề dạng “tại sao con người chọn…” -> quy về nhu cầu gốc|People {{seek convenience}} and {{instant gratification}}, {{sacrificing long-term benefits for short-term comfort}}; the desire to {{earn social recognition}} drives {{excessive consumption}}, while {{greed}} and a lack of {{moral compass}} lead to crime.|convenience=sự tiện lợi;stability=sự ổn định;passion=đam mê|instant gratification=thỏa mãn tức thì;sacrifice long-term benefits=hy sinh lợi ích dài hạn;pursue personal gain at all costs=vì lợi ích bằng mọi giá;pursue personal passions=theo đuổi đam mê|17:Tiện lợi nên đưa thông tin lên mạng;9:Game = thỏa mãn tức thì;26:Nhu cầu được công nhận -> bắt chước celeb;18:Tham lam, thiếu đạo đức -> tái phạm;5:Nhu cầu hạnh phúc, thỏa mãn;13:Đam mê mạo hiểm: quyền tự do theo đuổi;23:Tiện lợi xe cá nhân nên khó đổi thói quen",
+  "P8|Đối tượng: Trẻ em / Thanh thiếu niên / Người già|Mỗi nhóm tuổi dễ tổn thương ở điểm nào?|Trẻ em: nhận thức chưa hoàn thiện, thiếu tự kiểm soát, dễ bắt chước -> nghiện màn hình, xao nhãng học tập //Vị thành niên: khủng hoảng bản dạng, FOMO, áp lực đồng lứa -> so sánh, tự ti, trầm cảm; chạy theo xu hướng -> gánh nặng tài chính cho cha mẹ //Người già: suy giảm thể chất, mất khả năng lao động, khó thích nghi công nghệ -> phụ thuộc, bị cô lập|Não cảm xúc phát triển nhanh hơn vỏ não trước trán -> bốc đồng;Người già truyền đạt kiến thức nhưng khoảng cách thế hệ rộng;Dùng trong CÂU 1 phần explanation|Children have {{underdeveloped cognitive abilities}} and {{lack impulse control}}, teenagers are {{highly vulnerable to peer pressure}} and {{engage in social comparison}}, while older people {{struggle with technological advancements}} and may {{feel socially isolated}}.|teenager=thanh thiếu niên;peer pressure=áp lực đồng lứa;elderly=người cao tuổi|lack impulse control=thiếu tự kiểm soát;identity crisis=khủng hoảng bản dạng;suffer from low self-esteem=tự ti;widen the generation gap=nới rộng khoảng cách thế hệ|8:Tội phạm vị thành niên: não chưa trưởng thành -> phục hồi;9:Trẻ dễ nghiện game;20:Áp lực của cha mẹ lên con;10:Người già: suy giảm thể chất nên ngại tập;12:Trẻ chơi thể thao: dễ bắt chước, thiếu kiểm soát;26:Thanh thiếu niên bắt chước celeb",
+  "P9|Chủ nghĩa vật chất, tiêu dùng & nhịp sống nhanh|Nhịp sống dồn dập và vật chất hóa dẫn tới hệ quả gì?|Hectic lifestyle, lịch dày đặc -> ít thời gian cho gia đình, stress, burnout -> sức khỏe tinh thần suy giảm //Truyền thông lãng mạn hóa lối sống xa hoa -> bẫy so sánh xã hội -> chạy theo vật chất để khẳng định vị thế -> nợ nần, lo âu //Consumerism -> sản xuất hàng loạt -> rác thải, fast fashion|Materialism = đánh đồng thành công với của cải;Consumerism = mua sắm vượt nhu cầu thiết yếu;Công nghệ lên ngôi, ít vận động -> béo phì, bệnh tim mạch|{{Hectic lifestyles}} cause {{chronic stress}} and {{burnout}}; media {{romanticises extravagant lifestyles}}, so people {{fall into the social comparison trap}} and {{equate success with material possessions}}, leading to {{financial pressure}}.|stress=căng thẳng;debt=nợ;luxury=xa xỉ|equate success with material possessions=đánh đồng thành công với của cải;fall into the social comparison trap=sa vào bẫy so sánh;generate massive waste=thải lượng rác khổng lồ;a sense of inadequacy=cảm giác không đủ|5:Giàu hơn nhưng kém hạnh phúc;20:Cha mẹ ép con thành công = so sánh xã hội;26:Celeb phô trương xa hoa;6:Lịch làm việc dày nên đổi vai cha mẹ;9:Ít vận động do công nghệ;28:Xe đạp: sống lành mạnh vs tiêu dùng xe",
+  "P10|Thất bại hệ thống (Gia đình – Trường – DN – Chính phủ)|Ai chịu trách nhiệm khi vấn đề xã hội xảy ra?|Gia đình: cha mẹ bận, thiếu giám sát -> bạn xấu lôi kéo, thiếu hỗ trợ tinh thần -> stress, vấn đề hành vi //Trường học: dạy lý thuyết, học thuộc, lớp không cá nhân hóa -> thiếu kỹ năng thực tế -> thất nghiệp, năng suất giảm //Doanh nghiệp: ưu tiên lợi nhuận, quảng cáo mạnh -> tiêu dùng quá mức, béo phì, ô nhiễm //Chính phủ: quản lý yếu -> không thực thi quy định -> bất bình đẳng, cản trở phát triển bền vững|Với trường học nêu rõ: không có thực hành lab, dự án thực tế, giải quyết vấn đề đời thực (through A, B and C);4 tác nhân dùng cho mọi đề hỏi nguyên nhân;Dùng cho đề giải thể thao, bảo vệ môi trường|Parents who {{work long hours}} {{lack parental supervision}}; schools {{overemphasise theoretical knowledge}} and {{prioritise memorisation over understanding}}; companies {{maximise profits}} through {{aggressive advertising}}; {{poor governance}} means regulations {{fail to be enforced}}.|parents=cha mẹ;school=trường học;government=chính phủ|lack parental supervision=thiếu giám sát của cha mẹ;rote memorisation=học thuộc lòng;aggressive advertising=quảng cáo tấn công;fail to enforce regulations=không thực thi quy định|8:Tội phạm vị thành niên: thiếu giám sát gia đình;18:Tái phạm: thiếu kỹ năng, hệ thống hỗ trợ yếu;19:Trường thiếu thực hành, nghệ thuật bị bỏ;11:Học online vs lớp truyền thống;7:Học tại nhà: trường không cá nhân hóa;24:Chính phủ thực thi yếu nên loài tuyệt chủng;13:Chính phủ quản lý thể thao nguy hiểm"
+];
+
+const EN = {
+  P1: "Public: social equity, equal access -> overcrowded, long waiting times, lower quality -> public dissatisfaction //Private: higher, individualised quality, innovation -> higher costs -> unequal access, neglect of long-term social benefits",
+  P2: "Widespread foreign media -> promotes global lifestyles -> drift away from local traditions //MNCs standardise products and branding -> products become uniform -> local businesses struggle to compete //Cultural homogenisation -> erodes heritage and sense of belonging -> threatens traditional values",
+  P3: "Addictive design (algorithms, infinite scrolling, notifications) -> excessive time online -> addiction, harm to mental well-being //Short-form engaging content -> rapid consumption, prolonged screen time -> social isolation //Uplifting news -> fosters optimism and social cohesion //Sensational news -> emotional fatigue, desensitisation to violence, imitation //Misleading news -> distorts events, causes panic, erodes public trust",
+  P4: "Heavy reliance on fossil fuels -> environmental pollution //Job creation -> rural-to-urban migration -> urbanisation -> strain on infrastructure, unemployment, housing shortages, crime //Urban expansion -> deforestation -> habitat destruction -> biodiversity loss -> species extinction",
+  P5: "Ageing population -> strain on public services and pensions -> labour shortage -> lower productivity -> hindered growth //Overburdened healthcare and welfare -> higher public spending -> heavier financial burden //Rapid population growth -> traffic jams, air pollution, household waste",
+  P6: "Higher disposable income -> greater purchasing power -> spend on luxury goods and travel -> stimulate consumer spending and growth //Better welfare -> reduced financial insecurity -> access to education and healthcare -> social stability //Gender equality -> more women join the workforce -> dual-income families //Greater individual freedom -> delay marriage and childbirth -> optimise personal quality of life //Health awareness -> demand for organic food -> promote a green economy",
+  P7: "Seek convenience and instant gratification -> choose fast food, plastic bags, short videos, food delivery -> sacrifice long-term benefits //Desire for social recognition -> fast fashion, idolisation of celebrities -> excessive spending -> financial pressure //Greed and weak moral compass -> deceive, exploit, commit crime //Need for stability -> avoid job-hopping, prefer secure jobs //Pursuit of happiness and passion -> quit high-paying jobs, value experiences over possessions",
+  P8: "Children: underdeveloped cognition, lack impulse control, imitate others -> screen addiction, poorer academic performance //Teenagers: identity crisis, FOMO, peer pressure -> social comparison, low self-esteem, depression; chase trends -> financial strain on parents //Older people: physical decline, loss of earning capacity, struggle with technology -> dependence, social isolation",
+  P9: "Hectic lifestyles, tight schedules -> less family time, stress, burnout -> deteriorating mental health //Media romanticises extravagant lifestyles -> social comparison trap -> pursue material success for status -> debt, anxiety //Consumerism -> mass production -> massive waste, fast fashion",
+  P10: "Family: parents work long hours -> lack of supervision, bad influences, no emotional support -> stress, behavioural problems //Schools: overemphasise theory, rote memorisation, one-size-fits-all -> lack practical skills -> unemployment, lower productivity //Businesses: maximise profit, aggressive advertising -> overconsumption, obesity, pollution //Government: poor governance, weak enforcement -> inequality, hinders sustainable development"
+};
+
+const TPL = [
+  "Mở bài|In an era marked by [hectic lifestyles and rampant materialism], it is widely debated whether [topic]. This essay contends that [your position], for reasons outlined below.",
+  "Thân bài – Nguyên nhân|A primary factor behind [phenomenon] is [cause], which frequently results in [effect]. For instance, [specific example].",
+  "Thân bài – Hệ quả|This trend not only [effect 1, e.g. fuels stress and burnout] but also [effect 2, e.g. weakens family bonds], thereby [long-term consequence for society].",
+  "Thân bài – Giải pháp|To tackle this issue, [agent: governments/employers/schools] should [measure]. By doing so, [immediate benefit], which would ultimately [broader outcome].",
+  "Kết bài|In conclusion, although [opposing view or limitation], I firmly believe that [position], since [summary reason]. [Recommendation] is therefore essential for [goal]."
+];
+
+const LD = [
+  "Kết quả / Hệ quả (Result)|Young people compare themselves with online ideals; as a result, many develop a sense of inadequacy, which, in turn, leads to anxiety.|As a result=Vì vậy;Consequently=Do đó;Hence / Thus=Vì thế;As a consequence=Hệ quả là;This, in turn, leads to…=Điều này lại dẫn tới…;thereby + V-ing=qua đó…",
+  "Tương phản (Contrast)|Public services promote equity; in contrast, private providers deliver higher and more individualised quality.|In contrast=Ngược lại;Conversely=Trái lại;Whereas / While=Trong khi;Nevertheless=Tuy nhiên;By contrast=Đối lập là",
+  "Bổ sung (Addition)|Moreover, a hectic lifestyle leaves little time for family, and it also weakens parental supervision.|Moreover=Hơn nữa;Furthermore=Thêm vào đó;In addition=Ngoài ra;Not only… but also…=Không chỉ… mà còn…;Besides=Bên cạnh đó",
+  "Nguyên nhân (Cause)|This stems from the fact that media constantly romanticises extravagant lifestyles.|This stems from the fact that…=Điều này bắt nguồn từ việc…;Owing to / Due to=Do…;This is because…=Đó là vì…;One underlying factor is…=Một yếu tố nền tảng là…;Given that…=Xét rằng…",
+  "Chuyển ý & Dẫn dắt (Turn to)|Turning to the social side, constant comparison gradually turns into a materialistic mindset.|Turning to…=Chuyển sang…;This gradually turns into…=Điều này dần trở thành…;When it comes to…=Về vấn đề…;Another point worth mentioning is…=Một điểm đáng nói nữa là…;On the one hand… On the other hand…=Một mặt… mặt khác…",
+  "Ví dụ (Example)|For instance, young adults who scroll through luxury content often equate success with possessions.|For instance=Ví dụ;A case in point is…=Một ví dụ điển hình là…;To illustrate=Để minh họa;Take… for example=Lấy… làm ví dụ;such as=chẳng hạn như",
+  "Nhượng bộ (Concession)|Admittedly, private schools offer better quality; however, they may perpetuate social inequality.|Admittedly=Phải thừa nhận;Although / Despite…=Mặc dù…;It is undeniable that… but…=Không thể phủ nhận… nhưng…;While it is true that…=Dù đúng là…;That said=Tuy vậy",
+  "Kết luận (Conclude)|In conclusion, although convenience is tempting, a balanced approach protects long-term well-being.|In conclusion=Tóm lại;All in all=Nhìn chung;To sum up=Tổng kết;Ultimately=Cuối cùng;Therefore=Do đó"
+].map(s => { const f = s.split("|"); return { t: f[0], ex: f[1], p: f[2].split(";").map(x => x.split("=")) }; });
+
+const EX = {
+  "Xã hội & Hạnh phúc": ["Constant online comparison leaves individuals with low self-esteem and a sense of inadequacy.","Parents working long hours have less time for children, weakening emotional bonds.","Media glamorisation of wealth pushes communities toward materialistic values.","Excessive spending on status goods creates debt and financial pressure.","Governments can fund counselling services and regulate misleading advertising."],
+  "Sức khỏe & Thể thao": ["A sedentary routine raises the risk of obesity and cardiovascular disease.","Families that exercise together build healthier habits in children.","Community sports clubs foster teamwork and reduce social isolation.","A healthier population eases the burden on healthcare spending.","Authorities can build free public facilities and run awareness campaigns."],
+  "Giáo dục": ["Learners develop critical thinking through projects rather than rote memorisation.","Parents influence motivation, yet excessive pressure causes stress and burnout.","Equal access to education reduces inequality and strengthens social cohesion.","Practical skills training supplies a productive workforce and lowers unemployment.","Public funding can subsidise tuition and update curricula to match labour demands."],
+  "Môi trường & Giao thông": ["Choosing cycling or public transport cuts personal emissions and improves fitness.","Households can reduce waste through recycling and sustainable consumption.","Cross-border problems such as deforestation require international cooperation.","A green transition creates jobs, but sudden fuel bans can harm livelihoods.","Investing in public transport and enforcing regulations curbs pollution and congestion."],
+  "Tội phạm & Xã hội": ["Lacking skills and a moral compass, offenders drift back to crime after release.","Weak parental supervision leaves teenagers exposed to bad influences.","Stigma against ex-prisoners blocks reintegration and fuels reoffending.","Vocational training lowers recidivism and saves long-term costs.","Impartial laws combined with rehabilitation improve justice and public safety."],
+  "Công nghệ & Khoa học": ["Addictive design prolongs screen time and harms mental well-being.","Children imitate online content, so parental guidance is essential.","Misleading news erodes public trust and deepens social division.","Digital services boost convenience and productivity, yet expose users to fraud.","Data-protection laws and research funding balance innovation with privacy."]
+};
+const DIM = [["👤","Cá nhân"],["👨‍👩‍👧","Gia đình"],["🏘️","Xã hội"],["💰","Kinh tế"],["🏛️","Chính phủ"]];
+
+const G = DATA.map(s => {
+  const f = s.split("|");
+  return { id: f[0], topic: f[1], name: f[2], m: f[3], day: f[4], qs: f[5].split(";"), ax: f[6].split("->").map(x => x.trim()), v: f[7].split(";").map(x => x.split("=")), ex: f[8] };
+});
+const FWS = KD.map(s => {
+  const f = s.split("|"), pv = x => x.split(";").map(y => y.split("="));
+  return { id: f[0], n: f[1], q: f[2], c: f[3].split("//").map(x => x.split("->").map(y => y.trim())), bg: f[4].split(";"), cz: f[5], b: pv(f[6]), u: pv(f[7]), m: f[8].split(";").map(y => { const i = y.indexOf(":"); return [y.slice(0, i), y.slice(i + 1)]; }) };
+});
+const QM = {};
+const ALL_QS = [];
+G.forEach(g => g.qs.forEach(s => {
+  const m = s.match(/^Q(\d+) (.*)/);
+  if (m) { QM[m[1]] = m[2]; ALL_QS.push({ code: "Q" + m[1], text: m[2] }); }
+}));
+ALL_QS.sort((a, b) => parseInt(a.code.slice(1)) - parseInt(b.code.slice(1)));
+
+const ROADMAP = [
+  { d: 1, label: "Ngày 1 · 16/12", g: "G1", fw: "P9", focus: "Giới trẻ kém hạnh phúc & Chủ nghĩa vật chất" },
+  { d: 2, label: "Ngày 2 · 17/12", g: "G2", fw: "P7", focus: "Người nổi tiếng, hình mẫu & Nhu cầu Maslow" },
+  { d: 3, label: "Ngày 3 · 18/12", g: "G3", fw: "P6", focus: "Vai trò gia đình, giới & Cuộc sống tốt lên" },
+  { d: 4, label: "Ngày 4 · 19/12", g: "G4", fw: "P3", focus: "Lối sống ít vận động & Mạng xã hội" },
+  { d: 5, label: "Ngày 5 · 20/12", g: "G5", fw: "P1", focus: "Thể thao, đầu tư công – tư & Quyền tự do" },
+  { d: 6, label: "Ngày 6 · 21/12", g: "G6", fw: "P10", focus: "Mô hình học tập, nghệ thuật & Hệ thống trường học" },
+  { d: 7, label: "Ngày 7 · 22/12", g: "G7", fw: "P1", focus: "Chi tiêu công cho giáo dục & Học phí đại học" },
+  { d: 8, label: "Ngày 8 · 23/12", g: "G8", fw: "P4", focus: "Giao thông xanh, đô thị hóa & Thuế nhiên liệu" },
+  { d: 9, label: "Ngày 9 · 24/12", g: "G9", fw: "P2", focus: "Bảo tồn di sản, toàn cầu hóa & Hợp tác quốc tế" },
+  { d: 10, label: "Ngày 10 · 25/12", g: "G10", fw: "P8", focus: "Tội phạm vị thành niên, tái hòa nhập & Công bằng" },
+  { d: 11, label: "Ngày 11 · 26/12", g: "G11", fw: "P5", focus: "Khoa học vũ trụ, quyền riêng tư & Tổng duyệt thi 26/12" }
+];
+
+const topics = [...new Set(G.map(g => g.topic))];
+const MT = { g: ["Khớp 100%", "tag-g"], y: ["Khớp 1 phần", "tag-y"], n: ["Đề mới", "tag-n"] };
+const HT = "🏠 Home", XT = "🧩 Example 5 chiều", LT = "🔗 Từ nối & Liên kết", TT = "📝 Mẫu câu đa năng", RT = "🗓️ Lộ trình 26/12", WT = "✍️ Writing Lab", AT = "Tất cả đề khớp tư duy gốc";
+
+let tab = HT, mf = "all", q = "", hideDone = false, km = "fc", flip = false, xt = topics[0], xd = 0;
+let writingCode = "Q5", writingPrompt = QM["5"] || "", writingEssay = "", essayAnalysis = null;
+let done = {};
+try { done = JSON.parse(localStorage.getItem("ielts_done") || "{}"); } catch(e) {}
+let savedEssays = [];
+try { savedEssays = JSON.parse(localStorage.getItem("ielts_essays") || "[]"); } catch(e) {}
+const savedTheme = localStorage.getItem("ielts_theme");
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+
+const saveDone = () => { try { localStorage.setItem("ielts_done", JSON.stringify(done)); } catch(e) {} };
+const saveEssays = () => { try { localStorage.setItem("ielts_essays", JSON.stringify(savedEssays)); } catch(e) {} };
+const $ = id => document.getElementById(id);
+const pr = () => [G.filter(g => done[g.id]).length + FWS.filter(k => done["K" + k.id]).length, G.length + FWS.length];
+
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("ielts_theme", next);
+  render();
+}
+function st(t) { tab = t; flip = false; render(); }
+function tg(id) { done[id] = !done[id]; saveDone(); render(); }
+function startWriting(code, prompt) { writingCode = code; writingPrompt = prompt; tab = WT; essayAnalysis = null; render(); }
+
+function renderSide() {
+  const [n, t] = pr(), pct = Math.round(100 * n / t);
+  const nv = (id, label) => `<button class="nv ${tab === id ? "on" : ""}" onclick="st('${id.replace(/'/g, "\\'")}')">${label || id}</button>`;
+  $("side").innerHTML = `
+    <div class="brand">📘 IELTS Forecast</div>
+    ${nv(HT)}
+    <div class="nh">Chủ đề Forecast</div>
+    ${topics.map(x => nv(x)).join("")}
+    ${nv(AT, "🎯 Khớp tư duy gốc")}
+    <div class="nh">10 Khung Tư Duy</div>
+    ${FWS.map(k => nv("🧠 " + k.n.split(" (")[0], (done["K"+k.id] ? "✓ " : "") + k.id + " " + k.n.split(" (")[0])).join("")}
+    <div class="nh">Công cụ & Luyện viết</div>
+    ${nv(XT)}${nv(LT)}${nv(TT)}${nv(RT)}${nv(WT)}
+    <div class="side-prog">
+      <div style="display:flex;justify-content:space-between"><span>Tiến độ tổng</span><strong>${pct}%</strong></div>
+      <div class="bar-bg"><div class="bar-fg" style="width:${pct}%"></div></div>
+      <div>${n}/${t} nhóm đã học</div>
+    </div>`;
+}
+
+function renderHeader() {
+  const [n, t] = pr();
+  const isDark = document.documentElement.dataset.theme === "dark";
+  $("hdr").innerHTML = `
+    <div>
+      <h2 style="font-size:1.18rem">${tab}</h2>
+      <div class="mut">IELTS Task 2 Forecast – Bộ công cụ ăn điểm</div>
+    </div>
+    <div class="hdr-right">
+      <span class="pill">⭐ ${n} / ${t}</span>
+      <span class="pill">✍️ ${savedEssays.length} bài viết</span>
+      <button class="btn" onclick="toggleTheme()">${isDark ? "☀️ Sáng" : "🌙 Tối"}</button>
+    </div>`;
+}
+
+function renderHome() {
+  const [n, t] = pr();
+  const nk = FWS.filter(k => !done["K" + k.id]), ng = G.filter(g => !done[g.id]);
+  const fk = nk[0] || FWS[0], fg = ng[0] || G[0];
+  $("filters").innerHTML = "";
+  $("content").innerHTML = `
+    <div class="card">
+      <h2 style="margin-bottom:6px">🧑‍🎓 Hi bạn! Kế hoạch hôm nay</h2>
+      <p class="mut" style="margin:0 0 14px">Hoàn thành ${n}/${t} đơn vị · Kết hợp 10 Khung tư duy gốc với 11 nhóm đề Forecast.</p>
+      <div class="grid2">
+        <div class="tile" style="background:#32aee0" onclick="st('🧠 ${fk.n.split(" (")[0]}')">
+          <div><strong>Tư duy gốc</strong><div style="font-size:.82rem;opacity:.92;margin-top:4px">${nk.length} khung chờ học · Tiếp: ${fk.n.split(" (")[0]}</div></div>
+          <span class="tile-btn">Bắt đầu →</span>
+        </div>
+        <div class="tile" style="background:#e059b5" onclick="st('${fg.topic}')">
+          <div><strong>Đề forecast</strong><div style="font-size:.82rem;opacity:.92;margin-top:4px">${ng.length} nhóm chưa xong · ${fg.day}</div></div>
+          <span class="tile-btn">Bắt đầu →</span>
+        </div>
+        <div class="tile" style="background:#7b68ee" onclick="st('${LT}')">
+          <div><strong>Từ nối & Mẫu câu</strong><div style="font-size:.82rem;opacity:.92;margin-top:4px">8 nhóm liên kết · 5 khung mở-thân-kết</div></div>
+          <span class="tile-btn">Mở ngay →</span>
+        </div>
+        <div class="tile" style="background:#3a72d6" onclick="st('${WT}')">
+          <div><strong>Writing Lab</strong><div style="font-size:.82rem;opacity:.92;margin-top:4px">Chọn đề Q1–Q29, kiểm tra từ nối & vocab 8.0+</div></div>
+          <span class="tile-btn">Luyện viết →</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card" style="cursor:pointer" onclick="st('${XT}')">
+        <div class="sec">Training Spotlight</div>
+        <h3 style="margin-bottom:4px">🧩 Example đa năng · Sơ đồ 5 chiều</h3>
+        <div class="mut">Một topic, 5 góc nhìn (Cá nhân → Chính phủ), lắp cho mọi đề forecast.</div>
+      </div>
+      <div class="card" style="cursor:pointer" onclick="st('${RT}')">
+        <div class="sec">Countdown</div>
+        <h3 style="margin-bottom:4px">🗓️ Lộ trình ôn thi 26/12</h3>
+        <div class="mut">11 ngày tăng tốc ghép cặp từng nhóm G1–G11 với khung tư duy gốc.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec">Huy hiệu Tư duy gốc (${FWS.filter(k => done["K"+k.id]).length}/10)</div>
+      <div class="grid5">
+        ${FWS.map(k => {
+          const on = !!done["K"+k.id];
+          return `<div class="badge-item" onclick="st('🧠 ${k.n.split(" (")[0]}')">
+            <div class="bdg ${on ? "on" : ""}">${on ? "★" : k.id}</div>
+            <div style="font-size:.76rem;font-weight:600">${k.n.split(" (")[0]}</div>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec">Thống kê theo chủ đề</div>
+      ${topics.map(tp => {
+        const a = G.filter(g => g.topic === tp), d = a.filter(g => done[g.id]).length, p = Math.round(100 * d / a.length);
+        return `<div style="margin:10px 0;cursor:pointer" onclick="st('${tp}')">
+          <div style="display:flex;justify-content:space-between;font-size:.86rem;font-weight:600"><span>${tp}</span><span>${d}/${a.length} (${p}%)</span></div>
+          <div class="bar-bg" style="background:var(--chip)"><div class="bar-fg" style="width:${p}%;background:var(--primary)"></div></div>
+        </div>`;
+      }).join("")}
+    </div>`;
+}
+
+function renderTopics() {
+  $("filters").innerHTML = `
+    <input type="search" id="qbox" placeholder="Tìm đề Q1–Q29, từ vựng, chủ đề..." value="${q.replace(/"/g, "&quot;")}" oninput="q=this.value;renderTopicsList()" style="max-width:340px" />
+    ${[["all","Tất cả"],["g","🟢 Khớp 100%"],["y","🟡 Khớp 1 phần"],["n","⚪ Đề mới"]].map(([k, l]) =>
+      `<button class="btn ${mf===k?"on":""}" onclick="mf='${k}';renderTopics()">${l}</button>`).join("")}
+    <button class="btn ${hideDone?"on":""}" onclick="hideDone=!hideDone;renderTopics()">${hideDone?"Đang ẩn đã học":"Ẩn đã học"}</button>`;
+  renderTopicsList();
+}
+
+function renderTopicsList() {
+  let r = G.filter(g => tab === AT ? g.m !== "n" : g.topic === tab);
+  if (mf !== "all") r = r.filter(g => g.m === mf);
+  if (hideDone) r = r.filter(g => !done[g.id]);
+  if (q) r = r.filter(g => JSON.stringify(g).toLowerCase().includes(q.toLowerCase()));
+  $("content").innerHTML = r.length ? r.map(g => {
+    const isDone = !!done[g.id];
+    return `<div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+        <div style="display:flex;gap:8px;align-items:center">
+          <span class="${MT[g.m][1]}">${MT[g.m][0]}</span>
+          <span class="pill">📅 ${g.day}</span>
+        </div>
+        <button class="btn ${isDone?"mint":""}" onclick="tg('${g.id}')">${isDone ? "✓ Đã học xong" : "Đánh dấu đã học"}</button>
+      </div>
+      <h3 style="margin-bottom:10px">${g.id} · ${g.name}</h3>
+      ${g.qs.map(x => {
+        const m = x.match(/^(Q\d+) (.*)$/);
+        const code = m ? m[1] : g.id, txt = m ? m[2] : x;
+        return `<div class="q-box"><div><strong>${code}</strong> · ${txt}</div><button class="btn" onclick="startWriting('${code}','${txt.replace(/'/g,"\\'")}')">✍️ Viết</button></div>`;
+      }).join("")}
+      <div class="sec">Trục lập luận</div>
+      <div class="chain">${g.ax.map((a, i) => (i ? "→" : "") + `<span class="node vn">${a}</span>`).join("")}</div>
+      <div class="sec">Vocab Band 8.0+</div>
+      ${g.v.map(x => `<div class="vocab-item"><strong>${x[0]}</strong> — ${x[1]}</div>`).join("")}
+      <div class="sec">Versatile Example</div>
+      <div class="vocab-item" style="background:var(--mint-bg);color:var(--mint-tx)">${g.ex}</div>
+    </div>`;
+  }).join("") : `<div class="card">Không có nhóm đề phù hợp với bộ lọc hiện tại.</div>`;
+}
+
+function renderFramework(k) {
+  const isDone = !!done["K" + k.id];
+  $("filters").innerHTML = `
+    ${[["fc","🃏 Flashcard"],["cz","🕳️ Đục lỗ"],["vc","🏷️ Từ vựng"]].map(([m, l]) =>
+      `<button class="btn ${km===m?"on":""}" onclick="km='${m}';render()">${l}</button>`).join("")}
+    <button class="btn ${isDone?"mint":""}" onclick="tg('K${k.id}')">${isDone ? "✓ Đã thuộc" : "Đánh dấu thuộc"}</button>`;
+  const en = (EN[k.id] || "").split("//").map(x => x.split("->").map(y => y.trim()));
+  let modeHtml = "";
+  if (km === "fc") {
+    modeHtml = `<div class="card" style="cursor:pointer;border:2px solid var(--primary)" onclick="flip=!flip;render()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="sec" style="margin:0">${flip ? "Mặt sau · Tư duy & Từ khóa" : "Mặt trước · Câu hỏi gốc"}</span>
+        <span class="pill">🔄 Chạm để lật</span>
+      </div>
+      ${!flip ? `<h3>${k.n}</h3><p class="mut" style="margin:6px 0 0">❓ ${k.q}</p>` :
+        `${k.c.map(b => `<div class="chain">${b.map((a,i) => (i?"→":"")+`<span class="node vn">${a}</span>`).join("")}</div>`).join("")}
+         <div class="sec">Cụm Band 7.5+</div>
+         ${k.u.map(x => `<div class="vocab-item"><strong>${x[0]}</strong> — ${x[1]}</div>`).join("")}`}
+    </div>`;
+  } else if (km === "cz") {
+    modeHtml = `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <span class="sec" style="margin:0">Đục lỗ (bấm vào ô hồng để hiện từ)</span>
+        <button class="btn" onclick="document.querySelectorAll('.cz').forEach(el=>el.classList.toggle('show'))">Hiện / ẩn hết</button>
+      </div>
+      <div style="font-size:.98rem;line-height:2">${k.cz.replace(/\{\{(.+?)\}\}/g, (_, w) => `<span class="cz" onclick="this.classList.toggle('show')">${w}</span>`)}</div>
+    </div>`;
+  } else {
+    modeHtml = `<div class="card">
+      <div class="sec">Từ vựng nền</div>
+      ${k.b.map(x => `<div class="vocab-item"><strong>${x[0]}</strong> — ${x[1]}</div>`).join("")}
+      <div class="sec">Cụm nâng cấp Band 7.5+</div>
+      ${k.u.map(x => `<div class="vocab-item"><strong>${x[0]}</strong> — ${x[1]}</div>`).join("")}
+    </div>`;
+  }
+  $("content").innerHTML = `
+    <div class="card" style="margin-bottom:14px">
+      <span class="pill">${k.id}</span>
+      <h2 style="margin:8px 0 4px">${k.n}</h2>
+      <div class="mut">❓ ${k.q}</div>
+    </div>
+    ${modeHtml}
+    <div class="card" style="margin-top:14px">
+      <div class="sec">Trục lập luận · Argument Axis (VN / EN)</div>
+      ${k.c.map((b, j) => `
+        <div class="chain">${b.map((a, i) => (i?"→":"")+`<span class="node vn">${a}</span>`).join("")}</div>
+        <div class="chain" style="margin-bottom:10px">${(en[j]||[]).map((a, i) => (i?"→":"")+`<span class="node en">${a}</span>`).join("")}</div>
+      `).join("")}
+      <div class="sec">Kiến thức nền</div>
+      ${k.bg.map(x => `<div style="margin:4px 0">• ${x}</div>`).join("")}
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="sec">Đề Forecast áp dụng được (${k.m.length})</div>
+      ${k.m.map(([n, t]) => {
+        const fq = QM[n] || "";
+        return `<div class="q-box"><div><strong>Q${n}</strong> ${fq.split(":")[0]}<div class="mut">💡 ${t}</div></div><button class="btn" onclick="startWriting('Q${n}','${fq.replace(/'/g,"\\'")}')">✍️ Viết</button></div>`;
+      }).join("")}
+    </div>`;
+}
+
+function render5D() {
+  $("filters").innerHTML = topics.map(t => `<button class="btn ${xt===t?"on":""}" onclick="xt='${t}';render5D()">${t}</button>`).join("");
+  const ex = EX[xt] || [];
+  const qs = [...new Set(G.filter(g => g.topic === xt).flatMap(g => g.qs.map(s => s.match(/^Q(\d+)/)[1])))];
+  const pts = DIM.map((_, i) => { const a = -Math.PI/2 + i*2*Math.PI/5; return [160 + 98*Math.cos(a), 140 + 98*Math.sin(a)]; });
+  $("content").innerHTML = `
+    <div class="card" style="margin-bottom:14px">
+      <div class="sec">Example đa năng · Sơ đồ 5 chiều</div>
+      <div class="mut" style="margin-bottom:10px">Chạm từng đỉnh ngũ giác để xem ví dụ dùng chung cho topic <strong>${xt}</strong>.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+        <svg viewBox="0 0 320 280" style="width:300px;max-width:100%;flex:none">
+          <polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="var(--bd)" stroke-width="2"/>
+          ${pts.map((p, i) => `<line x1="160" y1="140" x2="${p[0]}" y2="${p[1]}" stroke="${xd===i?"var(--primary)":"var(--bd)"}" stroke-width="${xd===i?3:1.5}"/>`).join("")}
+          <circle cx="160" cy="140" r="24" fill="var(--primary)"/>
+          <text x="160" y="145" text-anchor="middle" fill="#fff" font-weight="800" font-size="13">5D</text>
+          ${pts.map((p, i) => `<g style="cursor:pointer" onclick="xd=${i};render5D()">
+            <rect x="${p[0]-42}" y="${p[1]-17}" width="84" height="34" rx="12" fill="${xd===i?"var(--primary)":"var(--card)"}" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${xd===i?"#fff":"var(--tx)"}">${DIM[i][0]} ${DIM[i][1]}</text>
+          </g>`).join("")}
+        </svg>
+        <div style="flex:1;min-width:240px">
+          <div class="vocab-item" style="background:var(--sky-bg);color:var(--sky-tx);padding:14px">
+            <strong>${DIM[xd][0]} Góc nhìn ${DIM[xd][1]}</strong>
+            <div style="margin-top:6px;font-size:.95rem">${ex[xd]}</div>
+          </div>
+          <div class="sec">Cả 5 chiều</div>
+          ${ex.map((e, i) => `<div class="vocab-item" style="cursor:pointer" onclick="xd=${i};render5D()"><strong>${DIM[i][0]} ${DIM[i][1]}:</strong> ${e}</div>`).join("")}
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec">Áp dụng cho đề (${qs.length})</div>
+      ${qs.map(n => `<div class="q-box"><div><strong>Q${n}</strong> ${(QM[n]||"").split(":")[0]}</div><button class="btn" onclick="startWriting('Q${n}','${(QM[n]||"").replace(/'/g,"\\'")}')">✍️ Viết</button></div>`).join("")}
+    </div>`;
+}
+
+function renderLinking() {
+  $("filters").innerHTML = "";
+  $("content").innerHTML = `
+    <div class="card" style="margin-bottom:14px;background:var(--sky-bg);color:var(--sky-tx)">
+      <div class="sec" style="color:inherit">Công thức chuỗi nhân – quả</div>
+      <strong>Owing to [cause], [effect 1]; as a result, [effect 2]; this, in turn, leads to [effect 3].</strong>
+    </div>
+    <div class="grid2">
+      ${LD.map(d => `<div class="card">
+        <h3 style="margin-bottom:10px">${d.t}</h3>
+        ${d.p.map(([a, b]) => `<div class="vocab-item"><strong>${a}</strong> — ${b}</div>`).join("")}
+        <div class="vocab-item" style="background:var(--mint-bg);color:var(--mint-tx)">Ví dụ: ${d.ex}</div>
+      </div>`).join("")}
+    </div>`;
+}
+
+function renderTemplates() {
+  $("filters").innerHTML = "";
+  $("content").innerHTML = `
+    <div class="card" style="margin-bottom:14px">🟪 Khung ngữ pháp cố định · 🟨 Chỗ trống [...] để lắp ý tưởng từ Khung tư duy gốc.</div>
+    ${TPL.map((s, i) => {
+      const [l, t] = s.split("|");
+      return `<div class="card" style="margin-bottom:12px">
+        <div class="sec">${i+1}. ${l}</div>
+        <div style="line-height:2">${t.split(/(\[[^\]]+\])/).map(p => p[0] === "[" ? `<span class="bl">${p}</span>` : `<span class="fr">${p}</span>`).join(" ")}</div>
+      </div>`;
+    }).join("")}`;
+}
+
+function renderRoadmap() {
+  $("filters").innerHTML = "";
+  const c = ROADMAP.filter(x => done["DAY_" + x.d]).length;
+  $("content").innerHTML = `
+    <div class="card" style="margin-bottom:14px">
+      <h2>🗓️ Lộ trình ôn thi 26/12 (11 ngày)</h2>
+      <div class="mut" style="margin:4px 0 8px">Hoàn thành ${c}/${ROADMAP.length} ngày · Mỗi ngày ghép 1 nhóm Forecast + 1 Khung tư duy gốc.</div>
+      <div class="bar-bg" style="background:var(--chip)"><div class="bar-fg" style="width:${Math.round(100*c/ROADMAP.length)}%;background:var(--primary)"></div></div>
+    </div>
+    ${ROADMAP.map(r => {
+      const k = "DAY_" + r.d, isDone = !!done[k], g = G.find(x => x.id === r.g), fw = FWS.find(x => x.id === r.fw);
+      return `<div class="card" style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div><strong style="color:var(--primary)">${r.label}</strong><h3 style="margin-top:4px">${r.focus}</h3></div>
+          <button class="btn ${isDone?"mint":""}" onclick="tg('${k}')">${isDone ? "✓ Xong ngày " + r.d : "Đánh dấu xong"}</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          ${g ? `<button class="btn" onclick="st('${g.topic}')">📚 ${g.id}: ${g.qs.map(q=>q.split(" ")[0]).join(", ")}</button>` : ""}
+          ${fw ? `<button class="btn" onclick="st('🧠 ${fw.n.split(" (")[0]}')">🧠 ${fw.id}: ${fw.n.split(" (")[0]}</button>` : ""}
+        </div>
+      </div>`;
+    }).join("")}`;
+}
+
+function analyzeEssay() {
+  const text = ($("w-essay")?.value || "").trim();
+  writingEssay = text;
+  const prompt = ($("w-prompt")?.value || "").trim();
+  writingPrompt = prompt;
+  const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+  const paras = text ? text.split(/\n\s*\n/).filter(p => p.trim().length > 0).length : 0;
+  const lower = text.toLowerCase();
+
+  const allVocab = [...new Set([...G.flatMap(g => g.v.map(x => x[0])), ...FWS.flatMap(f => f.u.map(x => x[0]))])];
+  const matchedVocab = allVocab.filter(v => lower.includes(v.toLowerCase()));
+  const allLinks = LD.flatMap(d => d.p.map(x => x[0].replace(/…/g, "").split("/")[0].trim()));
+  const matchedLinks = [...new Set(allLinks.filter(l => l.length > 2 && lower.includes(l.toLowerCase())))];
+
+  const tr = Math.min(8.5, words >= 250 ? 7.0 + (paras >= 4 ? 0.5 : 0) : words >= 180 ? 6.0 : 5.0);
+  const cc = Math.min(8.5, 5.5 + (paras >= 4 ? 1.0 : 0.5) + Math.min(1.5, matchedLinks.length * 0.4));
+  const lr = Math.min(8.5, 5.5 + Math.min(2.5, matchedVocab.length * 0.5));
+  const avgLen = words / Math.max(1, (text.match(/[.!?]+/g) || []).length);
+  const gra = Math.min(8.5, avgLen >= 16 ? 7.0 : avgLen >= 11 ? 6.5 : 5.5);
+  const overall = Math.round(((tr + cc + lr + gra) / 4) * 2) / 2;
+
+  essayAnalysis = { words, paras, tr, cc, lr, gra, overall, matchedVocab, matchedLinks };
+  if (words >= 15) {
+    savedEssays.unshift({ id: Date.now(), code: writingCode, prompt, essay: text, words, overall, date: new Date().toLocaleDateString("vi-VN") });
+    savedEssays = savedEssays.slice(0, 20);
+    saveEssays();
+  }
+  renderWriting();
+}
+
+function renderWriting() {
+  $("filters").innerHTML = "";
+  const words = writingEssay.trim() ? writingEssay.trim().split(/\s+/).filter(Boolean).length : 0;
+  $("content").innerHTML = `
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+        <span class="sec" style="margin:0">✍️ Writing Lab & Đánh giá cấu trúc</span>
+        <span class="pill" id="w-count">${words} / 250+ từ</span>
+      </div>
+      <label class="mut">Chọn nhanh đề Forecast Q1–Q29:</label>
+      <select style="margin:6px 0 10px" onchange="const opt=this.value.split('||');writingCode=opt[0];writingPrompt=opt[1];$('w-prompt').value=writingPrompt;">
+        <option value="CUSTOM||${writingPrompt.replace(/"/g,"&quot;")}">-- Chọn đề Forecast hoặc tự nhập --</option>
+        ${ALL_QS.map(x => `<option value="${x.code}||${x.text.replace(/"/g,"&quot;")}" ${writingCode===x.code?"selected":""}>${x.code} · ${x.text}</option>`).join("")}
+      </select>
+      <input id="w-prompt" type="search" value="${writingPrompt.replace(/"/g,"&quot;")}" placeholder="Nhập đề bài IELTS Task 2..." oninput="writingPrompt=this.value" style="margin-bottom:10px"/>
+      <textarea id="w-essay" placeholder="In an era marked by hectic lifestyles and rampant materialism..." oninput="writingEssay=this.value;document.getElementById('w-count').textContent=(this.value.trim()?this.value.trim().split(/\s+/).filter(Boolean).length:0)+' / 250+ từ'">${writingEssay}</textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn on" onclick="analyzeEssay()">✨ Chấm & Lưu bài viết</button>
+        <button class="btn" onclick="writingEssay+='\\nIn an era marked by ';renderWriting()">+ Chèn mở bài mẫu</button>
+      </div>
+    </div>
+    ${essayAnalysis ? `<div class="card" style="margin-bottom:14px;border:2px solid var(--primary)">
+      <div class="sec">Kết quả đánh giá ước lượng</div>
+      <h2 style="color:var(--primary)">Estimated Band ${essayAnalysis.overall.toFixed(1)}</h2>
+      <div class="grid2" style="margin:10px 0">
+        <div class="vocab-item"><strong>TR:</strong> ${essayAnalysis.tr.toFixed(1)} · ${essayAnalysis.words} từ (${essayAnalysis.paras} đoạn)</div>
+        <div class="vocab-item"><strong>CC:</strong> ${essayAnalysis.cc.toFixed(1)} · ${essayAnalysis.matchedLinks.length} từ nối học thuật</div>
+        <div class="vocab-item"><strong>LR:</strong> ${essayAnalysis.lr.toFixed(1)} · ${essayAnalysis.matchedVocab.length} cụm Band 8.0+</div>
+        <div class="vocab-item"><strong>GRA:</strong> ${essayAnalysis.gra.toFixed(1)}</div>
+      </div>
+      ${essayAnalysis.matchedVocab.length ? `<div class="mut">Từ vựng Forecast đã dùng: <strong>${essayAnalysis.matchedVocab.join(", ")}</strong></div>` : `<div class="mut">Gợi ý: Lắp thêm cụm Band 8.0+ từ G1–G11 & P1–P10 để nâng điểm Lexical Resource.</div>`}
+    </div>` : ""}
+    <div class="card">
+      <div class="sec">Lịch sử bài viết đã lưu (${savedEssays.length})</div>
+      ${savedEssays.length ? savedEssays.map((e, i) => `<div class="q-box">
+        <div style="cursor:pointer" onclick="writingCode='${e.code}';writingPrompt='${e.prompt.replace(/'/g,"\\'")}';writingEssay=savedEssays[${i}].essay;renderWriting()">
+          <strong>${e.code} · Band ${Number(e.overall).toFixed(1)}</strong> (${e.words} từ · ${e.date})
+          <div class="mut">${e.prompt}</div>
+        </div>
+        <button class="btn" onclick="savedEssays.splice(${i},1);saveEssays();renderWriting()">Xóa</button>
+      </div>`).join("") : `<div class="mut">Chưa có bài viết nào được lưu trên trình duyệt.</div>`}
+    </div>`;
+}
+
+function render() {
+  renderSide();
+  renderHeader();
+  if (tab === HT) renderHome();
+  else if (tab === XT) render5D();
+  else if (tab === LT) renderLinking();
+  else if (tab === TT) renderTemplates();
+  else if (tab === RT) renderRoadmap();
+  else if (tab === WT) renderWriting();
+  else if (tab.startsWith("🧠 ")) {
+    const fw = FWS.find(k => "🧠 " + k.n.split(" (")[0] === tab);
+    if (fw) renderFramework(fw);
+  } else {
+    renderTopics();
+  }
+}
+render();
+</script>
+</body>
+</html>

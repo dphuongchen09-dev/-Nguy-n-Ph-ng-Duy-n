@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "StudyProgress": {
+      "title": "StudyProgress",
+      "description": "Tracks user completion status for Forecast groups (G1-G11), Core Thinking Frameworks (KP1-KP10), and 26/12 Study Roadmap days.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "itemKey": {
+          "type": "string",
+          "description": "Identifier of the study item (e.g., G1, KP1, DAY_1)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["forecast", "framework", "planner"],
+          "description": "Module category."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the user marked the item as learned/completed."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional personal study note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "itemKey", "category", "completed", "createdAt", "updatedAt"]
+    },
+    "EssayRecord": {
+      "title": "EssayRecord",
+      "description": "User-authored IELTS Writing Task 2 essay with Gemini AI Band score breakdown and feedback.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the owner."
+        },
+        "questionCode": {
+          "type": "string",
+          "description": "Forecast question code (e.g., Q5) or CUSTOM."
+        },
+        "promptText": {
+          "type": "string",
+          "description": "Essay prompt question."
+        },
+        "essayText": {
+          "type": "string",
+          "description": "Full IELTS Task 2 essay written by the user."
+        },
+        "wordCount": {
+          "type": "integer",
+          "description": "Word count of the submitted essay."
+        },
+        "overallBand": {
+          "type": "number",
+          "description": "Overall IELTS Writing band score (0.0 - 9.0)."
+        },
+        "taskResponseBand": {
+          "type": "number",
+          "description": "Task Response band score."
+        },
+        "coherenceBand": {
+          "type": "number",
+          "description": "Coherence and Cohesion band score."
+        },
+        "lexicalBand": {
+          "type": "number",
+          "description": "Lexical Resource band score."
+        },
+        "grammarBand": {
+          "type": "number",
+          "description": "Grammatical Range and Accuracy band score."
+        },
+        "summaryFeedback": {
+          "type": "string",
+          "description": "Concise examiner feedback summary."
+        },
+        "strengths": {
+          "type": "array",
+          "description": "Key strengths identified in the essay."
+        },
+        "improvements": {
+          "type": "array",
+          "description": "Actionable improvement suggestions."
+        },
+        "upgradedSentences": {
+          "type": "array",
+          "description": "Band 8.0+ sentence rewrites."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "questionCode",
+        "promptText",
+        "essayText",
+        "wordCount",
+        "overallBand",
+        "taskResponseBand",
+        "coherenceBand",
+        "lexicalBand",
+        "grammarBand",
+        "summaryFeedback",
+        "strengths",
+        "improvements",
+        "upgradedSentences",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/study_progress/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/StudyProgress"
+      },
+      "description": "User-scoped study progress items."
+    },
+    "/users/{userId}/essays/{essayId}": {
+      "schema": {
+        "$ref": "#/entities/EssayRecord"
+      },
+      "description": "User-scoped IELTS essays and AI grading history."
+    }
+  }
+}

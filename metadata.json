@@ -1,0 +1,6 @@
+{
+  "name": "IELTS Forecast",
+  "description": "IELTS Writing Task 2 Forecast toolkit with core thinking frameworks, 5-dimension examples, study roadmap, and AI essay grader.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
